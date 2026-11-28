@@ -83,3 +83,20 @@
 @media(max-height:620px){
  #ultima-launch,#ultima-global-launch,#aurealis-launch,#ultima-support-button,#humanitarian-donation-launch{transform:scale(.9);transform-origin:right bottom}
 }
+
+
+/* Gauss shared UI: keep grouped actions horizontal, wrapping cleanly above forms. */
+.action-toolbar,.actions-toolbar,.button-toolbar,.button-group,.btn-group,
+.quick-actions,.floating-actions,.chat-actions,.ai-actions,.action-buttons,
+.top-actions,.header-actions,.toolbar-actions,.hero-actions{
+ display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+ align-items:center!important;gap:10px!important;max-width:100%;
+}
+.action-toolbar>*,.actions-toolbar>*,.button-toolbar>*,.button-group>*,
+.btn-group>*,.quick-actions>*,.floating-actions>*,.chat-actions>*,
+.ai-actions>*,.action-buttons>*,.top-actions>*,.header-actions>*,
+.toolbar-actions>*,.hero-actions>*{flex:0 1 auto!important;min-width:0!important}
+.chat-composer,.composer,.input-area{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:8px!important;min-width:0!important}
+.chat-composer input,.chat-composer textarea,.composer input,.composer textarea,
+.input-area input,.input-area textarea{flex:1 1 auto!important;min-width:0!important}
+@media(max-width:600px){.action-toolbar,.actions-toolbar,.button-toolbar,.button-group,.btn-group,.quick-actions,.floating-actions,.chat-actions,.ai-actions,.action-buttons,.top-actions,.header-actions,.toolbar-actions,.hero-actions{gap:7px!important}.action-toolbar button,.actions-toolbar button,.button-toolbar button,.button-group button,.btn-group button{min-height:42px!important}}
