@@ -137,7 +137,7 @@
     "name": "BullRun Apparel",
     "origin": "https://bullrun-apparel.onrender.com",
     "is_active": false,
-    "membership_enabled": true
+    "membership_enabled": false
   },
   {
     "slug": "quantum-mirror-wonderland",
@@ -200,42 +200,42 @@
     "name": "Aktiv Lyca",
     "origin": "https://aktiv-lyca-rgds.onrender.com",
     "is_active": false,
-    "membership_enabled": true
+    "membership_enabled": false
   },
   {
     "slug": "sneaker-store",
     "name": "Sneaker Store",
     "origin": "https://sneaker-store-bow5.onrender.com",
     "is_active": false,
-    "membership_enabled": true
+    "membership_enabled": false
   },
   {
     "slug": "webshop-parfum",
     "name": "Webshop Parfum",
     "origin": "https://webshop-parfum-90dl.onrender.com",
     "is_active": false,
-    "membership_enabled": true
+    "membership_enabled": false
   },
   {
     "slug": "aktiv-lyca-rnmc",
     "name": "Aktiv Lyca",
     "origin": "https://aktiv-lyca-rnmc.onrender.com",
     "is_active": false,
-    "membership_enabled": true
+    "membership_enabled": false
   },
   {
     "slug": "royal-palace-4r57",
     "name": "Rothshild · Royal Palace",
     "origin": "https://royal-palace-4r57.onrender.com",
     "is_active": false,
-    "membership_enabled": true
+    "membership_enabled": false
   },
   {
     "slug": "business-real-estate-membership",
     "name": "Rothshild · Business Real Estate",
     "origin": "https://business-real-estate-membership-wswk.onrender.com",
     "is_active": false,
-    "membership_enabled": true
+    "membership_enabled": false
   },
   {
     "slug": "lichtkrieger",
