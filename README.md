@@ -1,9 +1,9 @@
 # ULTIMA Membership & Credit Core
 
-Central membership and credit API for the complete registered Render portfolio, including the Rothshild properties.
+Central membership and credit API for explicitly approved ULTIMA sites only. Excluded brands and projects remain outside this service's membership, credit, AI-context, and database integrations.
 
 ## Membership architecture
-- Every website, including each Rothshild property, has a distinct slug and isolated member namespace (site_id). No cross-site single sign-on; the central ULTIMA owner manages the portfolio, while member accounts, tokens, credits, and orders remain site-scoped.
+- Only explicitly approved websites are enabled. Rothshild, Lyca/Lyca Parfum, BullRun Apparel, Sneaker, and Webshop Parfum remain disabled here; their customer accounts, credits, orders, AI contexts, and databases must not be connected to this service. Each enabled site uses its own site-scoped namespace.
 - Members register and authenticate separately for each website.
 - Central admin can register websites, view membership counts, and manage members per website.
 - A site administrator role is scoped to one website.
