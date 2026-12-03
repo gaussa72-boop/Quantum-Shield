@@ -1608,7 +1608,7 @@ def global_register():
         else:
             existing_admin.role = "superadmin"
         registry_path = os.path.join(os.path.dirname(__file__), "sites.json")
-        excluded = ("lyca", "bullrun", "roth", "royal-palace", "business-real-estate")
+        excluded = ("lyca", "bullrun", "sneaker", "parfum", "roth", "royal-palace", "business-real-estate")
         if os.path.exists(registry_path):
             with open(registry_path, "r", encoding="utf-8") as registry_file:
                 for item in json.load(registry_file):
