@@ -65,3 +65,10 @@ The initial Render test database is free and expires on 2026-12-13. Do not use i
 - Recommended workflow: research/source capture -> draft -> malware/copyright/privacy/policy checks -> owner approval -> publish via the target platform's official API -> audit log and notification.
 - For Shopify/Printful and order integrations, configure each site's `ULTIMA_ORDER_TOKEN` only after obtaining its site-specific token in the authenticated central admin. BullRun additionally requires a Shopify webhook secret and a verified Shopify webhook. Never reuse tokens across sites.
 - Do not enable automatic payment approval or automatic deployment from AI-generated code.
+
+## CyberShield AI Security Center
+A defensive risk-analysis foundation is now included in `security_center.py`. It analyzes explicitly supplied passive website observations, produces explainable findings and risk summaries, and builds JSON report snapshots. It does not perform network scans, access third-party accounts/devices, or execute remediation by itself.
+
+Architecture, required integrations, page modules, response-safety policy and production-readiness checklist: [docs/CYBERSHIELD_AI.md](docs/CYBERSHIELD_AI.md). Tests: `tests/test_security_center.py`.
+
+**Integration status:** engine and tests are committed; the authenticated Flask routes, persistent security tables, navigation pages, connector enrollment, notifications and approval workflow are not yet wired into the live application.
