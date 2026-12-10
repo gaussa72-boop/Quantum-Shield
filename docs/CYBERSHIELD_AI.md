@@ -56,7 +56,7 @@ The Flask service imports `CyberShieldWAF` from `cybershield_waf.py` and wraps i
 - method allowlisting and request-size sanity checks;
 - encoded/literal path-traversal signatures;
 - high-confidence SQL-injection and reflected-XSS query signatures;
-- a per-process IP burst limiter;
+- request-rate limiting remains delegated to the existing Flask-Limiter configuration, avoiding duplicate proxy-IP counters;
 - response headers for MIME sniffing, framing, referrer policy, permissions policy and HSTS on HTTPS;
 - security log entries that omit query strings, cookies, request bodies and credentials.
 
