@@ -8,6 +8,10 @@ class SecurityCenterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             analyze_website_observation("not a url with spaces", {})
 
+    def test_whitespace_in_host_is_rejected(self):
+        with self.assertRaises(ValueError):
+            analyze_website_observation("https://bad host.example", {})
+
     def test_missing_headers_create_explainable_findings(self):
         findings = analyze_website_observation(
             "https://example.com",
