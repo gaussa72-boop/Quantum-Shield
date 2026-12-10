@@ -299,5 +299,47 @@
     "origin": "https://galactic-ai-v3-app.onrender.com",
     "is_active": true,
     "membership_enabled": true
+  },
+  {
+    "slug": "ultima-agent-intelligence",
+    "name": "ULTIMA Agent Intelligence",
+    "origin": "https://ultima-agent-intelligence.onrender.com",
+    "is_active": true,
+    "membership_enabled": true
+  },
+  {
+    "slug": "ultima-agent-gateway",
+    "name": "ULTIMA Agent Gateway",
+    "origin": "https://ultima-agent-gateway.onrender.com",
+    "is_active": true,
+    "membership_enabled": false
+  },
+  {
+    "slug": "ultima-data-central",
+    "name": "ULTIMA Data Central",
+    "origin": "https://ultima-data-central.onrender.com",
+    "is_active": true,
+    "membership_enabled": true
+  },
+  {
+    "slug": "mission-archiv",
+    "name": "Mission Archiv",
+    "origin": "https://mission-archiv.onrender.com",
+    "is_active": true,
+    "membership_enabled": true
+  },
+  {
+    "slug": "aurealis-omnia",
+    "name": "AUREALIS OMNIA",
+    "origin": "https://aurealis-omnia.onrender.com",
+    "is_active": true,
+    "membership_enabled": true
+  },
+  {
+    "slug": "aurealis-shopping-ai",
+    "name": "AUREALIS Shopping AI",
+    "origin": "https://aurealis-shopping-ai.onrender.com",
+    "is_active": true,
+    "membership_enabled": true
   }
 ]
