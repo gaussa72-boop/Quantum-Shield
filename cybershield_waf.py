@@ -6,8 +6,6 @@ replace Cloudflare, TLS termination, dependency patching, or upstream rate limit
 import logging
 import os
 import re
-import time
-from collections import defaultdict, deque
 from urllib.parse import unquote
 
 log = logging.getLogger("cybershield.waf")
@@ -19,7 +17,6 @@ _BAD_QUERY = [
     re.compile(r"(?i)(?:/etc/passwd|\.\./\.\./)"),
     re.compile(r"(?i)(?:sleep\s*\(\s*\d+\s*\)|benchmark\s*\()"),
 ]
-_BURST = defaultdict(deque)
 
 class CyberShieldWAF:
     """Small WSGI middleware: request normalization, high-confidence signatures,
@@ -28,8 +25,6 @@ class CyberShieldWAF:
     def __init__(self, app, enabled=None):
         self.app = app
         self.enabled = (os.getenv("CYBER_SHIELD_WAF_ENABLED", "true").lower() == "true") if enabled is None else enabled
-        self.burst = int(os.getenv("CYBER_SHIELD_WAF_BURST", "180"))
-        self.window = int(os.getenv("CYBER_SHIELD_WAF_WINDOW_SECONDS", "60"))
 
     def _blocked(self, environ):
         method = (environ.get("REQUEST_METHOD") or "GET").upper()
@@ -50,14 +45,6 @@ class CyberShieldWAF:
                 return "CS-BODY-SIZE"
         except (TypeError, ValueError):
             return "CS-CONTENT-LENGTH"
-        now = time.monotonic()
-        ip = environ.get("REMOTE_ADDR", "unknown")
-        q = _BURST[ip]
-        while q and now - q[0] > self.window:
-            q.popleft()
-        if len(q) >= self.burst:
-            return "CS-BURST-LIMIT"
-        q.append(now)
         return None
 
     def __call__(self, environ, start_response):
