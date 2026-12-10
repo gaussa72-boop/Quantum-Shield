@@ -341,5 +341,61 @@
     "origin": "https://aurealis-shopping-ai.onrender.com",
     "is_active": true,
     "membership_enabled": true
+  },
+  {
+    "slug": "aurealis-infinity",
+    "name": "AUREALIS Infinity",
+    "origin": "https://aurealis-infinity.onrender.com",
+    "is_active": true,
+    "membership_enabled": true
+  },
+  {
+    "slug": "ate-rea-project-site",
+    "name": "Ate Rea Project",
+    "origin": "https://ate-rea-project-site.onrender.com",
+    "is_active": true,
+    "membership_enabled": true
+  },
+  {
+    "slug": "meta-wissenschaftsforum",
+    "name": "Meta Wissenschaftsforum",
+    "origin": "https://meta-wissenschaftsforum.onrender.com",
+    "is_active": true,
+    "membership_enabled": true
+  },
+  {
+    "slug": "ultima-os-workspace",
+    "name": "ULTIMA OS Workspace",
+    "origin": "https://ultima-os-workspace.onrender.com",
+    "is_active": true,
+    "membership_enabled": true
+  },
+  {
+    "slug": "ate-rea-exchange",
+    "name": "Ate Rea Exchange",
+    "origin": "https://ate-rea-exchange.onrender.com",
+    "is_active": true,
+    "membership_enabled": true
+  },
+  {
+    "slug": "ultima-media-impact-hub",
+    "name": "ULTIMA Media Impact Hub",
+    "origin": "https://ultima-media-impact-hub.onrender.com",
+    "is_active": true,
+    "membership_enabled": true
+  },
+  {
+    "slug": "aurealis-omnia-alliance-ai",
+    "name": "AUREALIS OMNIA Alliance AI",
+    "origin": "https://aurealis-omnia-alliance-ai.onrender.com",
+    "is_active": true,
+    "membership_enabled": true
+  },
+  {
+    "slug": "ultima-sun-singularity",
+    "name": "ULTIMA Sun Singularity",
+    "origin": "https://ultima-sun-singularity.onrender.com",
+    "is_active": true,
+    "membership_enabled": true
   }
 ]
