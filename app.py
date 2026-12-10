@@ -22,6 +22,8 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 app = Flask(__name__)
+from cybershield_waf import CyberShieldWAF
+app.wsgi_app = CyberShieldWAF(app.wsgi_app)
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "")
 if not app.config["SECRET_KEY"]:
     raise RuntimeError("SECRET_KEY muss in Render gesetzt sein.")
