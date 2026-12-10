@@ -34,7 +34,7 @@ def analyze_website_observation(asset: str, observation: dict) -> list[Finding]:
     No requests are sent by this function.
     """
     parsed = urlparse(asset if "://" in asset else "https://" + asset)
-    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname or any(ch.isspace() for ch in parsed.netloc) or parsed.username or parsed.password:
         raise ValueError("Asset must be a valid http(s) URL or hostname")
     out: list[Finding] = []
 
