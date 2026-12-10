@@ -7,7 +7,7 @@ import logging
 import os
 import re
 import time
-from collections import defaultdict, deque
+from collections import defaultdict, deque\nfrom urllib.parse import unquote
 
 log = logging.getLogger("cybershield.waf")
 _ALLOWED_METHODS = {"GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"}
@@ -33,7 +33,7 @@ class CyberShieldWAF:
     def _blocked(self, environ):
         method = (environ.get("REQUEST_METHOD") or "GET").upper()
         path = environ.get("PATH_INFO", "") or ""
-        query = environ.get("QUERY_STRING", "") or ""
+        query = unquote(environ.get("QUERY_STRING", "") or "")
         if method not in _ALLOWED_METHODS:
             return "CS-METHOD"
         if len(path) > 2048 or len(query) > 8192:
