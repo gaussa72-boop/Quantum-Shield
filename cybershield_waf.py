@@ -11,7 +11,7 @@ from collections import defaultdict, deque
 
 log = logging.getLogger("cybershield.waf")
 _ALLOWED_METHODS = {"GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"}
-_BAD_PATH = re.compile(r"(%00|%0d|%0a|%2e%2e|\\.\\./)", re.I)
+_BAD_PATH = re.compile(r"(%00|%0d|%0a|%2e%2e)", re.I)
 _BAD_QUERY = [
     re.compile(r"(?i)(?:union\s+all\s+select|union\s+select)"),
     re.compile(r"(?i)(?:<\s*script\b|javascript\s*:)"),
@@ -38,7 +38,7 @@ class CyberShieldWAF:
             return "CS-METHOD"
         if len(path) > 2048 or len(query) > 8192:
             return "CS-REQUEST-SIZE"
-        if "\x00" in path or "\r" in path or "\n" in path or _BAD_PATH.search(path):
+        if "\x00" in path or "\r" in path or "\n" in path or "../" in path or "..\\" in path or _BAD_PATH.search(path):
             return "CS-PATH-TRAVERSAL"
         for pattern in _BAD_QUERY:
             if pattern.search(query):
