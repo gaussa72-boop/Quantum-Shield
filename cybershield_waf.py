@@ -20,7 +20,7 @@ _BAD_QUERY = [
 
 class CyberShieldWAF:
     """Small WSGI middleware: request normalization, high-confidence signatures,
-    basic per-IP burst guard and security response headers.
+    conservative signature checks and security response headers.
     """
     def __init__(self, app, enabled=None):
         self.app = app
