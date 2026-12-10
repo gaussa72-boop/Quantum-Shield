@@ -49,3 +49,29 @@ Every asset must have an explicit owner, scope, connector status and last-verifi
 - [ ] Add report export and configured email/Telegram notifications.
 - [ ] Add tests for authorization boundaries, tenant isolation, scoring, persistence and approval workflows.
 - [ ] Run the test suite and deployment health check before declaring production-ready.
+
+
+## Application-layer firewall now added
+The Flask service imports `CyberShieldWAF` from `cybershield_waf.py` and wraps its WSGI application. The middleware is enabled by default (`CYBER_SHIELD_WAF_ENABLED=true`) and provides:
+- method allowlisting and request-size sanity checks;
+- encoded/literal path-traversal signatures;
+- high-confidence SQL-injection and reflected-XSS query signatures;
+- a per-process IP burst limiter;
+- response headers for MIME sniffing, framing, referrer policy, permissions policy and HSTS on HTTPS;
+- security log entries that omit query strings, cookies, request bodies and credentials.
+
+This is a **first application-layer defense for this Flask service**, not a complete managed edge firewall. Its burst limiter is per process and is not a substitute for shared Redis rate limiting. False positives must be reviewed against application logs before expanding signatures.
+
+## Cross-site deployment boundary
+A shared browser script cannot enforce server-side firewall rules. Each hosted application needs one of:
+1. the Python WSGI middleware (Flask/compatible WSGI services);
+2. a framework-specific middleware adapter; or
+3. an authorized edge WAF/CDN policy in front of the origin.
+
+Static sites and Shopify-hosted storefronts require edge/provider-level protection; adding a JavaScript badge does not protect their origin. Do not label a site protected until its edge/origin policy is configured and independently verified. Keep each site's tenant and user data isolated.
+
+## Device and account protection
+A browser cannot inspect local device processes or terminal state. Endpoint protection requires an enrolled local agent with a unique device identity, limited permissions, signed updates, and revocation. Profile/account checks require an authorized identity-provider connector. Show connected/partial/not-connected coverage accurately.
+
+## Copilot integration
+The AUREALIS Copilot is a separate user-assistance plane. CyberShield evaluates its permissions and records approvals; it does not grant the Copilot unrestricted terminal or account access. Critical actions remain owner-approved.
