@@ -7,7 +7,8 @@ import logging
 import os
 import re
 import time
-from collections import defaultdict, deque\nfrom urllib.parse import unquote
+from collections import defaultdict, deque
+from urllib.parse import unquote
 
 log = logging.getLogger("cybershield.waf")
 _ALLOWED_METHODS = {"GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"}
