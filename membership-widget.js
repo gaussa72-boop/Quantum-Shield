@@ -53,7 +53,16 @@ function init(opts={}){
     const title=document.createElement("b");title.textContent="Rechnung "+x.invoice_code+" · "+x.amount_eur+" EUR";
     const detail=document.createElement("p");detail.textContent="Betrag: "+x.expected_btc+" BTC · Status: "+x.status+" · Bestätigungen: "+x.confirmations+" · Netzwerk: "+x.network;
     card.append(title,detail);
-    if(x.wallet){const wallet=document.createElement("p");wallet.style.cssText="overflow-wrap:anywhere";wallet.textContent="Wallet: "+x.wallet;card.append(wallet);}
+    if(x.wallet){
+     const wallet=document.createElement("p");wallet.style.cssText="overflow-wrap:anywhere";wallet.textContent="Wallet: "+x.wallet;card.append(wallet);
+     const uri="bitcoin:"+x.wallet+"?amount="+encodeURIComponent(x.expected_btc||"");
+     const qr=document.createElement("img");qr.alt="Bitcoin QR-Code für Premium-Rechnung "+x.invoice_code;qr.width=190;qr.height=190;qr.loading="lazy";qr.style.cssText="display:block;width:190px;height:190px;max-width:100%;background:#fff;padding:8px;border-radius:12px;margin:10px 0";qr.src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(uri);card.append(qr);
+     const summary=["ULTIMA NETWORK PREMIUM","Rechnung: "+x.invoice_code,"Betrag: "+x.amount_eur+" EUR","Bitcoin: "+x.expected_btc+" BTC","Netzwerk: Bitcoin mainnet","Empfangsadresse: "+x.wallet,"Zahlungsstatus: "+x.status,"TXID nach Überweisung zur Prüfung einreichen."].join("\\n");
+     const actions=document.createElement("div");actions.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0";
+     const mail=document.createElement("a");mail.href="mailto:?subject="+encodeURIComponent("ULTIMA Premium · Rechnung "+x.invoice_code)+"&body="+encodeURIComponent(summary);mail.textContent="E-Mail vorbereiten";mail.style.cssText="display:inline-block;padding:10px 12px;border-radius:9px;background:#9ce5eb;color:#08121b;text-decoration:none;font-weight:700";
+     const tg=document.createElement("a");tg.href="https://t.me/share/url?url="+encodeURIComponent(uri)+"&text="+encodeURIComponent(summary);tg.target="_blank";tg.rel="noopener noreferrer";tg.textContent="Telegram weiterleiten";tg.style.cssText="display:inline-block;padding:10px 12px;border-radius:9px;background:#263650;color:#eaf5ff;text-decoration:none;font-weight:700";
+     actions.append(mail,tg);card.append(actions);
+    }
     if(x.status!=="paid"&&x.status!=="expired"&&x.status!=="cancelled"){
      const link=document.createElement("a");link.href="bitcoin:"+x.wallet+"?amount="+x.expected_btc;link.textContent="Bitcoin-Wallet öffnen";link.style.display="inline-block";link.style.margin="5px 0";card.append(link);
      const form=document.createElement("form");form.dataset.invoice=x.invoice_code;
